@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { User, Briefcase, ArrowRight, X, ShieldCheck } from 'lucide-react';
+import { Briefcase, ArrowRight, X, ShieldCheck } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
+import { SpeechBubble } from '../components/SpeechBubble';
 
 export function LoginAsScreen({ onSelectWorker, onOpenSupport }) {
   const [clientModal, setClientModal] = useState(false);
@@ -37,7 +38,7 @@ export function LoginAsScreen({ onSelectWorker, onOpenSupport }) {
         {/* Subtle Secondary Accent Dot */}
         <div className="pointer-events-none absolute top-[46%] -left-10 w-28 h-28 rounded-full bg-[#93C5FD]/25 blur-xl" />
 
-        {/* TOP: Strong Giggers Logo + Small Memorable Mascot */}
+        {/* TOP: Strong Giggers Logo */}
         <header className="relative z-10 flex items-center justify-between pt-1">
           <div className="flex items-center gap-3">
             <BrandMark size={44} rounded="rounded-2xl" className="shadow-md" />
@@ -50,21 +51,6 @@ export function LoginAsScreen({ onSelectWorker, onOpenSupport }) {
               </span>
             </div>
           </div>
-
-          <button
-            onClick={onOpenSupport}
-            title="Ask Giggy"
-            className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/85 hover:bg-white border border-[#C7DBFF] shadow-xs backdrop-blur-xs transition-colors cursor-pointer group"
-          >
-            <img
-              src="/assets/giggy-avatar.png"
-              alt="Giggy mascot"
-              className="w-7 h-7 rounded-full object-cover ring-1 ring-[#1D4ED8]/25"
-            />
-            <span className="text-[11px] font-bold text-[#01133B] group-hover:text-[#1D4ED8]">
-              Giggy
-            </span>
-          </button>
         </header>
 
         {/* MIDDLE: Compelling Headline + Role Cards */}
@@ -91,8 +77,13 @@ export function LoginAsScreen({ onSelectWorker, onOpenSupport }) {
               onClick={onSelectWorker}
               className="w-full p-4 rounded-2xl bg-white/95 hover:bg-white border border-[#D4E4FF] hover:border-[#16A34A]/60 shadow-[0_8px_24px_-8px_rgba(1,19,59,0.1)] hover:shadow-lg transition-all text-left flex items-center gap-4 group cursor-pointer"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-[#BBF7D0] text-[#16A34A] flex items-center justify-center shrink-0">
-                <User className="w-6 h-6" strokeWidth={2.1} />
+              {/* Illustrated Worker Avatar */}
+              <div className="w-14 h-14 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <img
+                  src="/assets/role-worker.png"
+                  alt="Worker"
+                  className="w-14 h-14 object-contain drop-shadow-xs"
+                />
               </div>
 
               <div className="flex-1 min-w-0">
@@ -107,7 +98,7 @@ export function LoginAsScreen({ onSelectWorker, onOpenSupport }) {
                 </p>
               </div>
 
-              <div className="w-9 h-9 rounded-full bg-[#01133B] group-hover:bg-[#16A34A] text-white flex items-center justify-center shrink-0 transition-colors">
+              <div className="w-9 h-9 rounded-full bg-[#ECFDF5] group-hover:bg-[#16A34A] text-[#16A34A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </div>
             </button>
@@ -117,8 +108,13 @@ export function LoginAsScreen({ onSelectWorker, onOpenSupport }) {
               onClick={() => setClientModal(true)}
               className="w-full p-4 rounded-2xl bg-white/95 hover:bg-white border border-[#D4E4FF] hover:border-[#2563EB]/60 shadow-[0_8px_24px_-8px_rgba(1,19,59,0.1)] hover:shadow-lg transition-all text-left flex items-center gap-4 group cursor-pointer"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] flex items-center justify-center shrink-0">
-                <Briefcase className="w-5 h-5" strokeWidth={2.1} />
+              {/* Illustrated Client Avatar */}
+              <div className="w-14 h-14 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <img
+                  src="/assets/role-client.png"
+                  alt="Client"
+                  className="w-14 h-14 object-contain drop-shadow-xs"
+                />
               </div>
 
               <div className="flex-1 min-w-0">
@@ -130,6 +126,31 @@ export function LoginAsScreen({ onSelectWorker, onOpenSupport }) {
 
               <div className="w-9 h-9 rounded-full bg-[#EFF6FF] group-hover:bg-[#1D4ED8] text-[#1D4ED8] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </button>
+          </div>
+
+          {/* Waving Giggy Mascot below Client card */}
+          <div className="mt-5 flex items-end justify-end">
+            <button
+              onClick={onOpenSupport}
+              title="Ask Giggy for help"
+              className="flex items-end gap-1 group cursor-pointer focus:outline-none text-left"
+            >
+              <div className="mb-12">
+                <SpeechBubble
+                  text="Hi! Pick a role to sign in 👋"
+                  speed={34}
+                  startDelay={220}
+                  tailClassName="right-3"
+                />
+              </div>
+              <div className="relative flex items-end shrink-0 animate-mascot-wave">
+                <img
+                  src="/assets/giggy-waving.png"
+                  alt="Giggy waving hi"
+                  className="h-24 w-auto object-contain drop-shadow-md group-hover:scale-105 transition-transform"
+                />
               </div>
             </button>
           </div>

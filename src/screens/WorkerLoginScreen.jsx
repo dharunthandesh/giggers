@@ -12,6 +12,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { TRUST_CARDS } from '../data/mockData';
+import { SpeechBubble } from '../components/SpeechBubble';
 
 export function WorkerLoginScreen({ phone, setPhone, onBack, onSendOtp }) {
   const [activeCard, setActiveCard] = useState(0);
@@ -246,6 +247,23 @@ export function WorkerLoginScreen({ phone, setPhone, onBack, onSendOtp }) {
                 );
               })}
             </div>
+          </div>
+
+          {/* Peeking Giggy with popping typewriter bubble */}
+          <div className="mt-3 flex items-end justify-end -mb-10 pr-1 pointer-events-none relative z-20">
+            <div className="mb-10 mr-1">
+              <SpeechBubble
+                text="Enter your number 👇"
+                speed={36}
+                startDelay={220}
+                tailClassName="right-4"
+              />
+            </div>
+            <img
+              src="/assets/giggy-standing.png"
+              alt="Giggy"
+              className="h-20 w-auto object-contain drop-shadow-md animate-float-slow"
+            />
           </div>
         </div>
 

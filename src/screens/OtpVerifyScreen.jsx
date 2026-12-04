@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowLeft, MessageCircle, ClipboardPaste } from 'lucide-react';
+import { SpeechBubble } from '../components/SpeechBubble';
 
 export function OtpVerifyScreen({ phone, onBack, onVerified }) {
   const [digits, setDigits] = useState(['', '', '', '']);
@@ -102,16 +103,20 @@ export function OtpVerifyScreen({ phone, onBack, onVerified }) {
           <h1 className="text-[28px] font-extrabold text-[#01133B] tracking-tight">Enter OTP</h1>
           <p className="text-[14px] text-slate-600 mt-1">Sent to {phone || '9876543210'}</p>
 
-          {/* Giggy peeking */}
+          {/* Giggy peeking with popping typewriter bubble */}
           <div className="absolute right-4 -bottom-2 z-20 flex flex-col items-end pointer-events-none">
-            <div className="mb-0.5 mr-6 px-3.5 py-1.5 rounded-full bg-white shadow-lg border-2 border-[#38BDF8] text-[11.5px] font-bold text-[#01133B] whitespace-nowrap relative">
-              Enter your code here 👇
-              <span className="absolute -bottom-1.5 right-6 w-2.5 h-2.5 bg-white border-r-2 border-b-2 border-[#38BDF8] rotate-45" />
+            <div className="mb-0.5 mr-6">
+              <SpeechBubble
+                text="Enter your code here 👇"
+                speed={36}
+                startDelay={200}
+                tailClassName="right-6"
+              />
             </div>
             <img
               src="/assets/giggy-standing.png"
               alt="Giggy"
-              className="h-24 w-auto object-contain drop-shadow-md"
+              className="h-24 w-auto object-contain drop-shadow-md animate-float-slow"
             />
           </div>
         </div>

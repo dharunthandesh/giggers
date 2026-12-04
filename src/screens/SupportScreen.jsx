@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowLeft, Send, Sparkles } from 'lucide-react';
+import { TypewriterText } from '../components/SpeechBubble';
 
 const QUICK_TOPICS = [
   { id: 'payments', label: '💰 Payments & Wallet', reply: 'Your available balance is ₹4,200. Withdrawals to a linked UPI ID usually settle within minutes, and bank transfers within 48 hours.' },
@@ -79,8 +80,7 @@ export function SupportScreen({ userName, onBack }) {
             </div>
           </div>
 
-          <div className="flex items-end shrink-0 -mb-5">
-            <span className="text-base sm:text-lg -mt-10 sm:-mt-12 mr-0.5">👋</span>
+          <div className="flex items-end shrink-0 -mb-5 animate-mascot-wave">
             <img
               src="/assets/giggy-waving.png"
               alt="Giggy"
@@ -95,7 +95,7 @@ export function SupportScreen({ userName, onBack }) {
         {messages.map((msg) => {
           if (msg.sender === 'me') {
             return (
-              <div key={msg.id} className="flex justify-end">
+              <div key={msg.id} className="flex justify-end animate-chat-pop">
                 <div className="px-4 py-2.5 rounded-2xl rounded-br-sm bg-gradient-to-r from-[#3B5BDB] to-[#4F46E5] text-white text-[13.5px] font-semibold shadow-sm max-w-[75%]">
                   {msg.text}
                 </div>
@@ -104,15 +104,15 @@ export function SupportScreen({ userName, onBack }) {
           }
 
           return (
-            <div key={msg.id} className="flex items-end gap-2.5">
+            <div key={msg.id} className="flex items-end gap-2.5 animate-chat-pop">
               <img
                 src="/assets/giggy-avatar.png"
                 alt="Giggy"
                 className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0"
               />
               <div className="space-y-3 max-w-[85%]">
-                <div className="bg-white surface-card rounded-2xl rounded-bl-sm border border-slate-200/70 px-4 py-3 text-[13.5px] text-[#01133B] text-navy shadow-xs whitespace-pre-line leading-relaxed">
-                  {msg.text}
+                <div className="bg-white surface-card rounded-2xl rounded-bl-sm border border-slate-200/70 px-4 py-3 text-[13.5px] text-[#01133B] text-navy shadow-xs leading-relaxed">
+                  <TypewriterText text={msg.text} speed={16} startDelay={120} />
                 </div>
 
                 {msg.showChips && (

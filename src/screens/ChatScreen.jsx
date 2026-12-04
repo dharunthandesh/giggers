@@ -185,7 +185,7 @@ export function ChatScreen({
                 <div
                   key={msg.id}
                   onClick={() => toggleSelect(msg.id)}
-                  className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} ${
+                  className={`flex flex-col animate-chat-pop ${isMe ? 'items-end' : 'items-start'} ${
                     selectMode ? 'cursor-pointer' : ''
                   }`}
                 >

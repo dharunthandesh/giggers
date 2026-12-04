@@ -9,6 +9,7 @@ export function AppShell({
   unreadMessagesCount,
   user,
   darkMode,
+  giggyHint,
   hideBottomNav = false,
   hideGiggy = false,
   children,
@@ -134,7 +135,7 @@ export function AppShell({
       )}
 
       {/* Floating Giggy Support Helper */}
-      {!hideGiggy && <GiggyFloating onClick={() => onNavigate('support')} />}
+      {!hideGiggy && <GiggyFloating hint={giggyHint} onClick={() => onNavigate('support')} />}
     </div>
   );
 }

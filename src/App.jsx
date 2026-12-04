@@ -238,6 +238,27 @@ export function App() {
     screen === 'job-details' || screen === 'chat' || screen === 'support';
   const hideGiggy = screen === 'support' || screen === 'chat' || screen === 'job-details';
 
+  const getGiggyHint = () => {
+    switch (screen) {
+      case 'home':
+        return 'Tap any gig to apply! 👇';
+      case 'my-jobs':
+        return 'Track your shifts here 💼';
+      case 'work-steps':
+        return 'Complete steps to get paid ✅';
+      case 'earnings':
+        return 'Withdraw anytime! 💰';
+      case 'messages':
+        return 'Chat with clients here 💬';
+      case 'notifications':
+        return 'Stay updated on gigs 🔔';
+      case 'profile':
+        return 'Need help? Ask me! 👋';
+      default:
+        return 'Need help? Ask Giggy!';
+    }
+  };
+
   return (
     <>
       <AppShell
@@ -249,6 +270,7 @@ export function App() {
         unreadMessagesCount={unreadMessagesCount}
         user={user}
         darkMode={darkMode}
+        giggyHint={getGiggyHint()}
         hideBottomNav={hideBottomNav}
         hideGiggy={hideGiggy}
       >
