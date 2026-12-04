@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #01133b;
+  }
+}
+
+/* Custom scrollbar hiding for horizontal category filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+@keyframes pillProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-pill-progress {
+  transform-origin: left center;
+  animation: pillProgress 2.4s linear forwards;
+}
+
+@keyframes cardSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-card-sheen {
+  animation: cardSheen 650ms ease-out forwards;
+}
+
+/* Dark mode overrides when enabled in App Settings */
+.theme-dark {
+  background-color: #070f24 !important;
+  color: #f1f5f9 !important;
+}
+.theme-dark .surface-card {
+  background-color: #0f1b38 !important;
+  border-color: #1e2d52 !important;
+  color: #f1f5f9 !important;
+}
+.theme-dark .surface-muted {
+  background-color: #162344 !important;
+  color: #cbd5e1 !important;
+}
+.theme-dark .text-navy {
+  color: #f8fafc !important;
+}
+.theme-dark .text-muted {
+  color: #94a3b8 !important;
+}
